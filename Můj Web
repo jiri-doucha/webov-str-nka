@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrační formulář</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      padding: 20px;
+    }
+
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 5px;
+    }
+
+    .radio-label,
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    .checkbox-label {
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .checkbox-label input {
+      margin-top: 3px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+
+<body>
+
+  <form action="/odeslat" method="POST">
+    <h2>Registrace</h2>
+
+    <div class="form-group">
+      <label for="jmeno">Jméno:</label>
+      <input type="text" id="jmeno" name="jmeno" required>
+    </div>
+
+    <div class="form-group">
+      <label for="prijmeni">Příjmení:</label>
+      <input type="text" id="prijmeni" name="prijmeni" required>
+    </div>
+
+    <div class="form-group">
+      <label for="datum_narozeni">Datum narození:</label>
+      <input type="date" id="datum_narozeni" name="datum_narozeni" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" name="email" placeholder="vas@email.cz" required>
+    </div>
+
+    <div class="form-group">
+      <label for="heslo">Heslo:</label>
+      <input type="password" id="heslo" name="heslo" minlength="8" required>
+    </div>
+
+    <div class="form-group">
+      <label for="telefon">Telefon:</label>
+      <input type="tel" id="telefon" name="telefon" placeholder="+420 123 456 789" required>
+    </div>
+
+    <div class="form-group">
+      <label for="adresa">Adresa:</label>
+      <input type="text" id="adresa" name="adresa" placeholder="Ulice, číslo popisné, město, PSČ" required>
+    </div>
+
+    <div class="form-group">
+      <label>Stát:</label>
+      <div class="radio-group">
+        <label class="radio-label">
+          <input type="radio" name="stat" value="CZ" checked required> Česko
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="stat" value="SK" required> Slovensko
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input type="checkbox" name="gdpr" required>
+        <span>Souhlasím se <a href="/gdpr" target="_blank">zpracováním osobních údajů</a>.</span>
+      </label>
+    </div>
+
+    <button type="submit">Odeslat</button>
+  </form>
+
+</body>
+
+</html>
